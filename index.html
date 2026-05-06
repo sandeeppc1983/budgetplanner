@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#2563eb">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Budget Planner">
+    <title>Monthly Budget Planner</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icons/icon-192x192.png">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div class="login-screen" id="loginScreen">
+        <div class="login-container">
+            <div class="login-logo">
+                <div class="logo-icon">💰</div>
+                <h1>Budget Planner</h1>
+                <p>Track your finances with ease</p>
+            </div>
+            
+            <div class="login-tabs">
+                <button class="tab-btn active" data-tab="login">Login</button>
+                <button class="tab-btn" data-tab="register">Register</button>
+            </div>
+            
+            <!-- Login Form -->
+            <form id="loginForm" class="auth-form active">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">📧</span>
+                        <input type="email" id="loginEmail" required placeholder="Enter your email">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">🔒</span>
+                        <input type="password" id="loginPassword" required placeholder="Enter your password">
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">
+                    <span>Login</span>
+                    <span class="btn-icon-arrow">→</span>
+                </button>
+            </form>
+            
+            <!-- Register Form -->
+            <form id="registerForm" class="auth-form">
+                <div class="form-group">
+                    <label for="registerName">Full Name</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">👤</span>
+                        <input type="text" id="registerName" required placeholder="Enter your name">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">📧</span>
+                        <input type="email" id="registerEmail" required placeholder="Enter your email">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Password</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">🔒</span>
+                        <input type="password" id="registerPassword" required placeholder="Create a password" minlength="6">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="registerConfirmPassword">Confirm Password</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">🔐</span>
+                        <input type="password" id="registerConfirmPassword" required placeholder="Confirm your password" minlength="6">
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">
+                    <span>Create Account</span>
+                    <span class="btn-icon-arrow">→</span>
+                </button>
+            </form>
+            
+            <div class="login-footer">
+                <p id="authMessage"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div class="app" id="mainApp" style="display: none;">
+        <!-- Header -->
+        <header class="header">
+            <h1>Budget Planner</h1>
+            <div class="header-actions">
+                <button class="btn-icon" id="notificationBtn" title="Notifications">
+                    <span class="notification-icon">🔔</span>
+                    <span class="notification-badge" id="notificationBadge" style="display: none;">0</span>
+                </button>
+                <button class="btn-icon" id="darkModeBtn" title="Toggle Dark Mode">🌙</button>
+                <button class="btn-icon" id="logoutBtn" title="Logout">🚪</button>
+                <button class="btn-icon" id="settingsBtn" title="Settings">⚙️</button>
+            </div>
+        </header>
+
+        <!-- Month Navigation -->
+        <div class="month-nav">
+            <button class="btn-icon" id="prevMonth">←</button>
+            <h2 id="currentMonth"></h2>
+            <button class="btn-icon" id="nextMonth">→</button>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="summary-cards">
+            <div class="card income">
+                <div class="card-label">Income</div>
+                <div class="card-value" id="totalIncome">₹0</div>
+            </div>
+            <div class="card expense">
+                <div class="card-label">Expenses</div>
+                <div class="card-value" id="totalExpense">₹0</div>
+            </div>
+            <div class="card balance" id="balanceCard">
+                <div class="card-label">Balance</div>
+                <div class="card-value" id="totalBalance">₹0</div>
+            </div>
+        </div>
+
+        <!-- Budget Progress -->
+        <div class="budget-progress" id="budgetProgress">
+            <div class="progress-header">
+                <span>Budget Used</span>
+                <span id="budgetPercent">0%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="budget-info">
+                <span id="spentAmount">Spent: ₹0</span>
+                <span id="budgetAmount">Budget: ₹0</span>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="charts-section">
+            <div class="chart-container">
+                <h3>Expense Breakdown</h3>
+                <canvas id="expenseChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Transactions Section -->
+        <div class="transactions-section">
+            <div class="section-header">
+                <h3>Transactions</h3>
+                <div class="search-box">
+                    <input type="text" id="searchTransactions" placeholder="Search transactions...">
+                </div>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="income">Income</button>
+                    <button class="filter-btn" data-filter="expense">Expense</button>
+                </div>
+            </div>
+            <div class="transactions-list" id="transactionsList">
+                <div class="empty-state">
+                    <div class="empty-icon">📊</div>
+                    <p>No transactions yet</p>
+                    <p>Add your first transaction below</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recurring Transactions Section -->
+        <div class="transactions-section recurring-section">
+            <div class="section-header">
+                <h3>Recurring Transactions</h3>
+                <button class="btn-secondary" id="addRecurringBtn">Add Recurring</button>
+            </div>
+            <div class="transactions-list" id="recurringList">
+                <div class="empty-state">
+                    <div class="empty-icon">🔄</div>
+                    <p>No recurring transactions</p>
+                    <p>Set up automatic monthly expenses/income</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Spending Trends Section -->
+        <div class="charts-section">
+            <div class="chart-container">
+                <h3>Spending Trends (Last 6 Months)</h3>
+                <canvas id="trendChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Floating Action Button -->
+        <button class="fab" id="addTransactionBtn">+</button>
+    </div>
+
+    <!-- Add Transaction Modal -->
+    <div class="modal" id="transactionModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Transaction</h3>
+                <button class="btn-icon close-btn" id="closeModal">×</button>
+            </div>
+            <form id="transactionForm">
+                <div class="form-group">
+                    <label>Type</label>
+                    <div class="type-selector">
+                        <label class="type-option">
+                            <input type="radio" name="type" value="expense" checked>
+                            <span class="type-btn expense-type">Expense</span>
+                        </label>
+                        <label class="type-option">
+                            <input type="radio" name="type" value="income">
+                            <span class="type-btn income-type">Income</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="amount">Amount (₹)</label>
+                    <input type="number" id="amount" name="amount" step="0.01" min="0.01" required placeholder="0.00">
+                </div>
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <input type="text" id="description" name="description" required placeholder="e.g., Grocery shopping">
+                </div>
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <input type="text" id="category" name="category" required placeholder="e.g., Grocery, Rent, Petrol">
+                </div>
+                <div class="form-group">
+                    <label for="date">Date</label>
+                    <input type="date" id="date" name="date" required>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="isRecurring" name="isRecurring">
+                        Make this recurring
+                    </label>
+                </div>
+                <div class="form-group" id="recurringOptions" style="display: none;">
+                    <label for="frequency">Frequency</label>
+                    <select id="frequency" name="frequency">
+                        <option value="monthly">Monthly</option>
+                        <option value="weekly">Weekly</option>
+                        <option value="yearly">Yearly</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary">Add Transaction</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal" id="settingsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Settings</h3>
+                <button class="btn-icon close-btn" id="closeSettings">×</button>
+            </div>
+            <form id="settingsForm">
+                <div class="form-group">
+                    <label for="monthlyBudget">Monthly Budget (₹)</label>
+                    <input type="number" id="monthlyBudget" name="monthlyBudget" step="100" min="0" placeholder="0">
+                </div>
+                <div class="form-group">
+                    <label>Category Budgets</label>
+                    <div class="category-budgets-list" id="categoryBudgetsList"></div>
+                    <div class="add-category-budget">
+                        <select id="budgetCategorySelect">
+                            <option value="">Select category</option>
+                        </select>
+                        <input type="number" id="categoryBudgetAmount" placeholder="Budget limit" step="100" min="0">
+                        <button type="button" class="btn-secondary" id="addCategoryBudgetBtn">Set</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Date Reminders</label>
+                    <div class="reminders-list" id="remindersList"></div>
+                    <div class="add-reminder">
+                        <input type="text" id="reminderTitle" placeholder="Reminder title (e.g., Pay Rent)">
+                        <input type="date" id="reminderDate" placeholder="Select date">
+                        <button type="button" class="btn-secondary" id="addReminderBtn">Add</button>
+                    </div>
+                    <p class="help-text">Set reminders for specific dates. You'll be notified when the date arrives.</p>
+                </div>
+                <div class="form-group">
+                    <label>Data</label>
+                    <div class="data-actions">
+                        <button type="button" class="btn-secondary" id="exportCSV">Export CSV</button>
+                        <button type="button" class="btn-secondary" id="exportData">Export JSON</button>
+                        <button type="button" class="btn-secondary" id="importDataBtn">Import Data</button>
+                        <button type="button" class="btn-danger" id="clearData">Clear All Data</button>
+                    </div>
+                    <input type="file" id="importFile" accept=".json" hidden>
+                </div>
+                <button type="submit" class="btn-primary">Save Settings</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification Panel -->
+    <div class="notification-panel" id="notificationPanel">
+        <div class="notification-header">
+            <h3>Notifications</h3>
+            <div class="notification-actions">
+                <button class="btn-text" id="markAllRead">Mark all read</button>
+                <button class="btn-icon close-btn" id="closeNotifications">×</button>
+            </div>
+        </div>
+        <div class="notification-list" id="notificationList">
+            <div class="empty-state">
+                <div class="empty-icon">🔔</div>
+                <p>No notifications</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
