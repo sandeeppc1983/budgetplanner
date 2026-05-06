@@ -47,6 +47,15 @@
                     <span>Login</span>
                     <span class="btn-icon-arrow">→</span>
                 </button>
+                
+                <div class="biometric-divider">
+                    <span>or</span>
+                </div>
+                
+                <button type="button" class="btn-biometric" id="biometricLogin">
+                    <span class="biometric-icon">👤</span>
+                    <span>Use Face ID</span>
+                </button>
             </form>
             
             <!-- Register Form -->
@@ -83,6 +92,14 @@
                     <span>Create Account</span>
                     <span class="btn-icon-arrow">→</span>
                 </button>
+                
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="enableBiometric">
+                        <span class="checkmark"></span>
+                        <span>Enable Face ID for faster login</span>
+                    </label>
+                </div>
             </form>
             
             <div class="login-footer">
@@ -95,7 +112,18 @@
     <div class="app" id="mainApp" style="display: none;">
         <!-- Header -->
         <header class="header">
-            <h1>Budget Planner</h1>
+            <div class="header-left">
+                <h1>Budget Planner</h1>
+                <div class="user-info" id="userInfo" style="display: none;">
+                    <div class="user-avatar">
+                        <span id="userAvatar">👤</span>
+                    </div>
+                    <div class="user-details">
+                        <div class="user-name" id="userName">User</div>
+                        <div class="user-id" id="userId">ID: ----</div>
+                    </div>
+                </div>
+            </div>
             <div class="header-actions">
                 <button class="btn-icon" id="notificationBtn" title="Notifications">
                     <span class="notification-icon">🔔</span>
